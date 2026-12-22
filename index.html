@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="منصة ذكية لإدارة المصروفات والميزانية الشخصية">
+<title>ميزانيتي | Smart Personal Finance</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">م</div><div><b>ميزانيتي</b><small>إدارة أموالك بذكاء</small></div></div>
+  <div class="profile-mini"><div class="avatar">م</div><div><b id="sideName">محمد أحمد</b><small>حساب تجريبي محلي</small></div></div>
+  <nav id="mainNav">
+    <button class="nav-link active" data-page="dashboard"><span>▦</span> لوحة التحكم</button>
+    <button class="nav-link" data-page="transactions"><span>⇄</span> المعاملات المالية</button>
+    <button class="nav-link" data-page="budgets"><span>◷</span> الميزانيات</button>
+    <button class="nav-link" data-page="goals"><span>◎</span> أهداف الادخار</button>
+    <button class="nav-link" data-page="reports"><span>▥</span> التقارير والتحليلات</button>
+    <button class="nav-link" data-page="assistant"><span>✦</span> المساعد المالي الذكي</button>
+    <button class="nav-link" data-page="settings"><span>⚙</span> الإعدادات</button>
+  </nav>
+  <div class="sidebar-note"><span>✦</span><b>نصيحة اليوم</b><p>تسجيل مصروفاتك أولاً بأول يساعدك على اتخاذ قرارات مالية أفضل.</p></div>
+  <div class="sidebar-foot">مشروع تخرج جامعي · نسخة GitHub Pages</div>
+</aside>
+<main class="main-area">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">لوحة التحكم</h1></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تغيير المظهر">☼</button><button class="icon-btn notification-btn" id="notifBtn" title="التنبيهات">♧<i id="notifDot"></i></button><div class="top-avatar" id="topAvatar">م</div></div></header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+  <div class="welcome-row"><div><h2>أهلاً بك، <span id="welcomeName">محمد</span> 👋</h2><p>إليك ملخص وضعك المالي لهذا الشهر.</p></div><button class="primary-btn" id="quickAdd">＋ إضافة معاملة</button></div>
+  <div class="stat-grid">
+    <article class="stat-card"><div class="stat-top"><span>إجمالي الرصيد</span><span class="stat-icon purple">◈</span></div><strong id="balanceStat">0 ج.م</strong><small class="muted">الدخل الكلي − المصروفات الكلية</small></article>
+    <article class="stat-card"><div class="stat-top"><span>دخل الشهر</span><span class="stat-icon green">↙</span></div><strong id="incomeStat">0 ج.م</strong><small class="positive">إجمالي الدخل المسجل هذا الشهر</small></article>
+    <article class="stat-card"><div class="stat-top"><span>مصروفات الشهر</span><span class="stat-icon red">↗</span></div><strong id="expenseStat">0 ج.م</strong><small class="muted">إجمالي ما تم إنفاقه هذا الشهر</small></article>
+    <article class="stat-card"><div class="stat-top"><span>المتبقي من الميزانية</span><span class="stat-icon blue">◷</span></div><strong id="remainingStat">0 ج.م</strong><small class="muted" id="budgetHint">من الميزانية الشهرية</small></article>
+  </div>
+  <div class="stat-grid compact-stats"><article class="mini-stat"><span>نسبة الادخار</span><b id="savingRate">0%</b></article><article class="mini-stat"><span>عدد العمليات</span><b id="transactionsCount">0</b></article><article class="mini-stat"><span>متوسط الإنفاق اليومي</span><b id="dailyAverage">0 ج.م</b></article></div>
+  <div class="dashboard-grid">
+    <article class="panel wide"><div class="panel-head"><div><h3>الدخل مقابل المصروفات</h3><p>مقارنة آخر 6 أشهر</p></div><span class="legend"><i class="lg-income"></i> الدخل <i class="lg-expense"></i> المصروفات</span></div><canvas id="monthlyChart" height="245"></canvas></article>
+    <article class="panel"><div class="panel-head"><div><h3>توزيع المصروفات</h3><p>حسب التصنيف هذا الشهر</p></div></div><canvas id="categoryChart" height="230"></canvas><div id="categoryLegend" class="category-legend"></div></article>
+    <article class="panel"><div class="panel-head"><div><h3>آخر المعاملات</h3><button class="text-btn" data-goto="transactions">عرض الكل</button></div></div><div id="recentTransactions" class="recent-list"></div></article>
+    <article class="panel"><div class="panel-head"><div><h3>ملخص الميزانية</h3><p>استهلاك الميزانية الشهرية</p></div><button class="text-btn" data-goto="budgets">التفاصيل</button></div><div class="budget-summary"><div class="budget-number"><b id="budgetUsed">0 ج.م</b><span id="budgetPercent">0%</span></div><div class="progress"><i id="budgetProgress"></i></div><div class="between muted"><span>المصروف</span><span id="budgetTotal">0 ج.م</span></div></div><div id="dashboardAlerts" class="alert-list"></div></article>
+  </div>
+</section>
+<section class="page" id="page-transactions">
+ <div class="section-heading"><div><h2>المعاملات المالية</h2><p>تابع دخلك ومصروفاتك في مكان واحد.</p></div><button class="primary-btn" id="addTransaction">＋ إضافة معاملة</button></div>
+ <div class="filter-bar"><input id="searchTransactions" placeholder="ابحث باسم العملية أو الوصف..."><select id="typeFilter"><option value="all">كل العمليات</option><option value="income">الدخل</option><option value="expense">المصروفات</option></select><select id="categoryFilter"><option value="all">كل التصنيفات</option></select><input type="month" id="monthFilter"><button class="secondary-btn" id="clearFilters">مسح الفلاتر</button></div>
+ <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>العملية</th><th>التصنيف</th><th>النوع</th><th>التاريخ</th><th>طريقة الدفع</th><th>المبلغ</th><th>الإجراءات</th></tr></thead><tbody id="transactionsBody"></tbody></table></div><div class="empty-state hidden" id="emptyTransactions">لا توجد معاملات مطابقة لبحثك.</div></div>
+</section>
+<section class="page" id="page-budgets">
+ <div class="section-heading"><div><h2>إدارة الميزانية</h2><p>حدد حدود الإنفاق وتابع استهلاكك لكل تصنيف.</p></div><button class="primary-btn" id="editBudget">✎ تعديل الميزانية</button></div>
+ <div class="budget-hero panel"><div><span class="muted">الميزانية الشهرية الإجمالية</span><h2 id="budgetPageTotal">0 ج.م</h2><p id="budgetPageCaption">تابع إنفاقك وحافظ على خطتك.</p></div><div class="budget-ring" id="budgetRing"><div><b id="budgetRingPct">0%</b><small>مستهلك</small></div></div></div>
+ <div class="section-subhead"><h3>ميزانيات التصنيفات</h3><span class="muted">مقارنة الحد المحدد بالمصروف الفعلي</span></div><div id="categoryBudgets" class="budget-cards"></div>
+</section>
+<section class="page" id="page-goals">
+ <div class="section-heading"><div><h2>أهداف الادخار</h2><p>حوّل خططك إلى أهداف قابلة للمتابعة.</p></div><button class="primary-btn" id="addGoal">＋ هدف جديد</button></div><div id="goalsGrid" class="goals-grid"></div>
+</section>
+<section class="page" id="page-reports">
+ <div class="section-heading"><div><h2>التقارير والتحليلات</h2><p>افهم اتجاهات دخلك وإنفاقك خلال فترة محددة.</p></div><div class="inline-actions"><input type="month" id="reportMonth"><button class="secondary-btn" id="printReport">طباعة التقرير</button><button class="secondary-btn" id="exportCsv">تصدير CSV</button></div></div>
+ <div class="stat-grid"><article class="stat-card"><span class="muted">الدخل</span><strong id="reportIncome">0</strong></article><article class="stat-card"><span class="muted">المصروفات</span><strong id="reportExpense">0</strong></article><article class="stat-card"><span class="muted">صافي الشهر</span><strong id="reportNet">0</strong></article><article class="stat-card"><span class="muted">معدل الادخار</span><strong id="reportSaving">0%</strong></article></div>
+ <div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h3>ملخص الدخل والمصروفات</h3><p>الشهر المحدد</p></div></div><canvas id="reportChart" height="220"></canvas></article><article class="panel"><div class="panel-head"><div><h3>أعلى تصنيفات الإنفاق</h3><p>ترتيب حسب قيمة المصروفات</p></div></div><div id="topCategories" class="rank-list"></div></article></div>
+</section>
+<section class="page" id="page-assistant">
+ <div class="assistant-hero"><div class="assistant-symbol">✦</div><div><span>SMART FINANCIAL ASSISTANT</span><h2>مساعدك المالي الذكي</h2><p>تحليلات مبنية على معاملاتك المسجلة لمساعدتك على اتخاذ قرارات أفضل.</p></div><button class="primary-btn" id="refreshInsights">↻ تحديث التحليل</button></div>
+ <div class="insight-grid" id="insightsGrid"></div><div class="panel"><div class="panel-head"><div><h3>ملخصك المالي</h3><p>قراءة سريعة لأداء الشهر الحالي</p></div></div><p id="assistantSummary" class="assistant-summary"></p></div>
+ <p class="notice">ملاحظة: التحليلات هنا تعتمد على قواعد حسابية وإحصائية محلية، وليست استشارة مالية أو نموذج ذكاء اصطناعي خارجي.</p>
+</section>
+<section class="page" id="page-settings">
+ <div class="section-heading"><div><h2>الإعدادات</h2><p>خصص تجربة استخدام المنصة.</p></div></div>
+ <div class="settings-grid"><article class="panel"><h3>الملف الشخصي</h3><label>الاسم الكامل<input id="settingName" value="محمد أحمد"></label><label>العملة الأساسية<select id="currencySetting"><option value="ج.م">الجنيه المصري (EGP)</option><option value="$">الدولار الأمريكي (USD)</option><option value="ر.س">الريال السعودي (SAR)</option></select></label><button class="primary-btn" id="saveSettings">حفظ الإعدادات</button></article><article class="panel"><h3>إدارة البيانات</h3><p class="muted">بيانات هذه النسخة تحفظ داخل متصفحك باستخدام LocalStorage.</p><button class="secondary-btn full-btn" id="seedData">إعادة تحميل البيانات التجريبية</button><button class="danger-btn full-btn" id="resetData">مسح جميع البيانات المحلية</button><p class="tiny muted">لا تضع بيانات مالية حساسة أو كلمات مرور حقيقية في النسخة المنشورة.</p></article></div>
+</section>
+</div>
+<footer class="footer">Smart Personal Finance & Budget Management Platform <span>نسخة تعليمية تعمل على GitHub Pages</span></footer>
+</main>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">إضافة معاملة</h3><button class="icon-btn" id="closeModal">×</button></div><form id="transactionForm"><input type="hidden" id="transactionId"><label>نوع العملية<select id="transactionType"><option value="expense">مصروف</option><option value="income">دخل</option></select></label><label>اسم العملية<input id="transactionName" required maxlength="70" placeholder="مثال: مشتريات المنزل"></label><div class="form-row"><label>المبلغ بالجنيه<input id="transactionAmount" type="number" min="1" step=".01" required></label><label>التصنيف<select id="transactionCategory"></select></label></div><div class="form-row"><label>التاريخ<input id="transactionDate" type="date" required></label><label>طريقة الدفع<select id="transactionPayment"><option>نقدي</option><option>بطاقة بنكية</option><option>محفظة إلكترونية</option><option>تحويل بنكي</option></select></label></div><label>ملاحظات (اختياري)<textarea id="transactionNote" rows="2"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">إلغاء</button><button class="primary-btn" type="submit">حفظ العملية</button></div></form></div></div>
+<div class="modal-backdrop hidden" id="budgetModal"><div class="modal"><div class="modal-head"><h3>تعديل الميزانية الشهرية</h3><button class="icon-btn" data-close="budgetModal">×</button></div><form id="budgetForm"><label>الميزانية الإجمالية<input id="budgetInput" type="number" min="0" required></label><div id="budgetCategoryInputs" class="budget-inputs"></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close="budgetModal">إلغاء</button><button class="primary-btn">حفظ الميزانية</button></div></form></div></div>
+<div class="modal-backdrop hidden" id="goalModal"><div class="modal"><div class="modal-head"><h3 id="goalModalTitle">هدف ادخار جديد</h3><button class="icon-btn" data-close="goalModal">×</button></div><form id="goalForm"><input type="hidden" id="goalId"><label>اسم الهدف<input id="goalName" required></label><div class="form-row"><label>المبلغ المستهدف<input id="goalTarget" type="number" min="1" required></label><label>المبلغ المدخر حالياً<input id="goalSaved" type="number" min="0" value="0"></label></div><label>التاريخ المستهدف<input id="goalDate" type="date"></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="goalModal">إلغاء</button><button class="primary-btn">حفظ الهدف</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body></html>
